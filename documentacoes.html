@@ -79,6 +79,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);f
 .manual-doc-heading{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);padding:4px 0 8px;border-bottom:1px solid var(--rule);margin-bottom:4px}
 .doc-card{background:#fff;border:1px solid var(--rule);border-radius:12px;display:flex;align-items:center;gap:16px;padding:18px 22px;text-decoration:none;color:inherit;transition:all .2s}
 .doc-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.08);border-color:var(--blue-mid);transform:translateX(4px)}
+.doc-card.year-card{cursor:default}.doc-card.year-card:hover{box-shadow:none;border-color:var(--rule);transform:none}
 .doc-icon-wrap{width:44px;height:44px;border-radius:10px;background:var(--blue-lt);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
 .doc-title{font-size:14px;font-weight:700;color:var(--ink)}
 .doc-meta{font-size:11.5px;color:var(--ink3);margin-top:2px}
@@ -294,6 +295,21 @@ body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);f
         </div>
         <div class="folder-footer">
           <span class="folder-count" style="background:#fef3c7;color:#b45309">📂 1 documento</span>
+          <span class="folder-arrow">→</span>
+        </div>
+      </div>
+
+      <div class="folder-card" onclick="openFolder('retrospectiva')">
+        <div class="folder-bar" style="background:linear-gradient(90deg,#6d28d9,#a78bfa)"></div>
+        <div class="folder-header">
+          <div class="folder-icon" style="background:#ede9fe;color:#6d28d9">🎞️</div>
+          <div>
+            <div class="folder-name">Retrospectiva</div>
+            <div class="folder-desc">Memórias e destaques anuais da GTIC</div>
+          </div>
+        </div>
+        <div class="folder-footer">
+          <span class="folder-count" style="background:#ede9fe;color:#6d28d9">📂 1 ano</span>
           <span class="folder-arrow">→</span>
         </div>
       </div>
@@ -673,6 +689,29 @@ body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);f
         </div>
         <span class="doc-arrow">→</span>
       </a>
+    </div>
+  </div>
+
+  <!-- VISTA: PASTA RETROSPECTIVA -->
+  <div class="view" id="view-retrospectiva">
+    <div class="breadcrumb">
+      <a href="#" onclick="goRoot(); return false;">Documentações</a> › <span>Retrospectiva</span>
+    </div>
+    <div class="folder-view-header">
+      <div class="folder-view-icon" style="background:#ede9fe;color:#6d28d9">🎞️</div>
+      <div>
+        <div class="folder-view-name">Retrospectiva</div>
+        <div class="folder-view-desc">Memórias e destaques anuais da GTIC</div>
+      </div>
+    </div>
+    <div class="docs-list">
+      <div class="doc-card year-card">
+        <div class="doc-icon-wrap" style="background:#ede9fe;color:#6d28d9">📅</div>
+        <div>
+          <div class="doc-title">2026</div>
+          <div class="doc-meta">Retrospectiva anual da GTIC</div>
+        </div>
+      </div>
     </div>
   </div>
 
