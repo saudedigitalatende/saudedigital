@@ -65,6 +65,10 @@ body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);f
 .ind-card.green:hover{box-shadow:0 10px 30px rgba(26,102,68,.14);transform:translateY(-3px)}
 .ind-card.green .ind-arrow{color:var(--green-mid)}
 .ind-card.green:hover .ind-arrow{transform:translateX(4px)}
+.ind-card.under-construction{cursor:default;opacity:.84}
+.ind-card.under-construction:hover{box-shadow:none;transform:none}
+.construction-status{background:var(--amber-lt);color:var(--amber)}
+.ind-card.under-construction .ind-arrow{color:var(--amber);transform:none!important}
 
 .page-footer{padding:20px 60px;border-top:1px solid var(--rule);display:flex;justify-content:center;align-items:center;font-size:11px;color:var(--ink3)}
 </style>
@@ -138,7 +142,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);f
       </div>
     </a>
 
-    <a class="ind-card blue" href="Indicadores_gtic_automacao.html?v=20261120-paleta-final" target="_blank" rel="noopener" aria-label="Abrir Indicadores de Chamados GLPI – Visão com Automação">
+    <div class="ind-card blue under-construction" role="status" aria-label="Indicadores de Chamados GLPI – Visão com Automação — Em construção">
       <div class="ind-bar bar-blue"></div>
       <div class="ind-body">
         <div class="ind-icon blue" aria-hidden="true">📊</div>
@@ -146,10 +150,10 @@ body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);f
         <div class="ind-desc">Painel de indicadores preparado para integração com a API do GLPI, permitindo atualização automatizada dos dados por meio do n8n para acompanhamento do desempenho da GTIC em 2026.</div>
       </div>
       <div class="ind-footer">
-        <span class="ind-tag tag-blue">Governança 2026</span>
-        <span class="ind-arrow" aria-hidden="true">→</span>
+        <span class="ind-tag construction-status">Em construção</span>
+        <span class="ind-arrow" aria-hidden="true">🚧</span>
       </div>
-    </a>
+    </div>
 
   </div>
 </div>
