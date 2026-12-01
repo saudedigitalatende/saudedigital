@@ -65,8 +65,8 @@ body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);f
 .ind-card.green:hover{box-shadow:0 10px 30px rgba(26,102,68,.14);transform:translateY(-3px)}
 .ind-card.green .ind-arrow{color:var(--green-mid)}
 .ind-card.green:hover .ind-arrow{transform:translateX(4px)}
-.ind-card.under-construction{cursor:default;opacity:.84}
-.ind-card.under-construction:hover{box-shadow:none;transform:none}
+.ind-card.under-construction{cursor:pointer;opacity:.92}
+.ind-card.under-construction:hover{box-shadow:0 10px 30px rgba(0,0,0,.10);transform:translateY(-3px)}
 .construction-status{background:var(--amber-lt);color:var(--amber)}
 .ind-card.under-construction .ind-arrow{color:var(--amber);transform:none!important}
 
@@ -142,7 +142,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);f
       </div>
     </a>
 
-    <div class="ind-card blue under-construction" role="status" aria-label="Indicadores de Chamados GLPI – Visão com Automação — Em construção">
+    <a class="ind-card blue under-construction" href="Indicadores_gtic_automacao.html?v=20261201-em-construcao" target="_blank" rel="noopener" aria-label="Abrir Indicadores de Chamados GLPI – Visão com Automação — Em construção">
       <div class="ind-bar bar-blue"></div>
       <div class="ind-body">
         <div class="ind-icon blue" aria-hidden="true">📊</div>
@@ -153,7 +153,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);f
         <span class="ind-tag construction-status">Em construção</span>
         <span class="ind-arrow" aria-hidden="true">🚧</span>
       </div>
-    </div>
+    </a>
 
   </div>
 </div>
