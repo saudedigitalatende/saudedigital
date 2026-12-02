@@ -949,10 +949,10 @@ const AGGREGATED_SLA_MONTHS = {
 const AGGREGATED_BACKLOG_MONTHS = {
   '2026-11': {
     groups: {
-      INFRAESTRUTURA: { opened: 1176, closed: 895, backlog: 2579, accumulatedYear: 2579, accumulatedGeneral: 2579 },
-      SISTEMAS: { opened: 201, closed: 181, backlog: 415, accumulatedYear: 415, accumulatedGeneral: 415 },
-      GOVERNANCA: { opened: 212, closed: 163, backlog: 312, accumulatedYear: 312, accumulatedGeneral: 312 },
-      MOVEIS: { opened: 16, closed: 2, backlog: 165, accumulatedYear: 165, accumulatedGeneral: 165 }
+      INFRAESTRUTURA: { opened: 1176, closed: 895, backlog: 281, accumulatedYear: 2579, accumulatedGeneral: 2579 },
+      SISTEMAS: { opened: 201, closed: 181, backlog: 20, accumulatedYear: 415, accumulatedGeneral: 415 },
+      GOVERNANCA: { opened: 212, closed: 163, backlog: 49, accumulatedYear: 312, accumulatedGeneral: 312 },
+      MOVEIS: { opened: 16, closed: 2, backlog: 14, accumulatedYear: 165, accumulatedGeneral: 165 }
     }
   }
 };
@@ -1071,6 +1071,11 @@ const backlogValueLabelsPlugin = {
       meta.data.forEach((bar, index) => {
         const value = Number(dataset.data[index]);
         if (!Number.isFinite(value) || value <= 0) return;
+        const duplicateLabel = chart.data.datasets.slice(0, datasetIndex).some((previousDataset, previousIndex) => {
+          const previousMeta = chart.getDatasetMeta(previousIndex);
+          return !previousMeta.hidden && previousMeta.type === 'bar' && Number(previousDataset.data[index]) === value;
+        });
+        if (duplicateLabel) return;
         const label = value.toLocaleString('pt-BR');
         ctx.save();
         ctx.font = EMBED_MODE ? '600 9px "DM Sans", sans-serif' : '600 10px "Segoe UI", Arial, sans-serif';
@@ -1266,10 +1271,11 @@ function renderBacklogChart(canvasId, list, grupo) {
     const fimMes = new Date(anoParaAcumulado, m + 1, 0, 23, 59, 59, 999);
     const saldoGeral = baseGrupoHist.filter(c => c.aberturaDate <= fimMes && (!c.solucaoDate || c.solucaoDate > fimMes));
     const saldoAno = saldoGeral.filter(c => c.aberturaDate >= inicioAno);
-    // Backlog do mês é o saldo real no fechamento: inclui o que permaneceu aberto dos meses anteriores.
-    // Assim, o indicador não zera apenas porque não houve novos chamados pendentes naquele mês.
-    backlog[m] = saldoGeral.length;
-    perMonthLists.backlog[m] = saldoGeral;
+    // Backlog do mês = chamados abertos naquele mês que continuavam pendentes no fechamento.
+    // O estoque herdado dos meses anteriores permanece na série de backlog acumulado.
+    const novosNoBacklog = saldoAno.filter(c => c.aberturaDate.getMonth() === m);
+    backlog[m] = novosNoBacklog.length;
+    perMonthLists.backlog[m] = novosNoBacklog;
     backlogAcumulado[m] = saldoGeral.length;
     backlogAcumuladoAno[m] = saldoAno.length;
     perMonthListsAcumulado[m] = saldoGeral;
@@ -1307,6 +1313,14 @@ function renderBacklogChart(canvasId, list, grupo) {
     if (lastRealMonth < novemberIndex) lastRealMonth = novemberIndex;
     if (!fMes.value && !fAte.value) referenceMonth = novemberIndex;
   }
+  // Meses posteriores ao último período com dados reais não devem repetir saldos antigos.
+  for (let m = lastRealMonth + 1; m < 12; m++) {
+    abertosExt[m] = null;
+    encerradosExt[m] = null;
+    backlogExt[m] = null;
+    backlogAcumuladoAnoExt[m] = null;
+    backlogAcumuladoExt[m] = null;
+  }
 
   // ---- Resumo inferior: backlog acumulado no mês de referência (dinâmico) ----
   const equipeLabel = equipeLabelFor(grupo);
@@ -1321,7 +1335,9 @@ function renderBacklogChart(canvasId, list, grupo) {
       '<div class="bs-value">' + (valor !== null && valor !== undefined ? valor.toLocaleString('pt-BR') : '—') + '</div>';
   }
   atualizarResumo(referenceMonth);
-  const backlogAcumuladoGeralExibido = backlogAcumuladoExt.map((valor,indice) => indice === referenceMonth ? valor : null);
+  const backlogAcumuladoGeralExibido = backlogAcumuladoExt.map((valor,indice) =>
+    indice === referenceMonth && valor !== backlogAcumuladoAnoExt[indice] ? valor : null
+  );
 
   if (charts[canvasId]) charts[canvasId].destroy();
   const datasets = [
