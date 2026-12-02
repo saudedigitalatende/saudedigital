@@ -949,10 +949,10 @@ const AGGREGATED_SLA_MONTHS = {
 const AGGREGATED_BACKLOG_MONTHS = {
   '2026-11': {
     groups: {
-      INFRAESTRUTURA: { opened: 1176, closed: 895, backlog: 281, accumulatedYear: 2579, accumulatedGeneral: 2579 },
-      SISTEMAS: { opened: 201, closed: 181, backlog: 20, accumulatedYear: 415, accumulatedGeneral: 415 },
-      GOVERNANCA: { opened: 212, closed: 163, backlog: 49, accumulatedYear: 312, accumulatedGeneral: 312 },
-      MOVEIS: { opened: 16, closed: 2, backlog: 14, accumulatedYear: 165, accumulatedGeneral: 165 }
+      INFRAESTRUTURA: { opened: 1176, closed: 895, backlog: 2579, accumulatedYear: 2579, accumulatedGeneral: 2579 },
+      SISTEMAS: { opened: 201, closed: 181, backlog: 415, accumulatedYear: 415, accumulatedGeneral: 415 },
+      GOVERNANCA: { opened: 212, closed: 163, backlog: 312, accumulatedYear: 312, accumulatedGeneral: 312 },
+      MOVEIS: { opened: 16, closed: 2, backlog: 165, accumulatedYear: 165, accumulatedGeneral: 165 }
     }
   }
 };
@@ -1266,9 +1266,10 @@ function renderBacklogChart(canvasId, list, grupo) {
     const fimMes = new Date(anoParaAcumulado, m + 1, 0, 23, 59, 59, 999);
     const saldoGeral = baseGrupoHist.filter(c => c.aberturaDate <= fimMes && (!c.solucaoDate || c.solucaoDate > fimMes));
     const saldoAno = saldoGeral.filter(c => c.aberturaDate >= inicioAno);
-    const novosNoBacklog = saldoAno.filter(c => c.aberturaDate.getMonth() === m);
-    backlog[m] = novosNoBacklog.length;
-    perMonthLists.backlog[m] = novosNoBacklog;
+    // Backlog do mês é o saldo real no fechamento: inclui o que permaneceu aberto dos meses anteriores.
+    // Assim, o indicador não zera apenas porque não houve novos chamados pendentes naquele mês.
+    backlog[m] = saldoGeral.length;
+    perMonthLists.backlog[m] = saldoGeral;
     backlogAcumulado[m] = saldoGeral.length;
     backlogAcumuladoAno[m] = saldoAno.length;
     perMonthListsAcumulado[m] = saldoGeral;
