@@ -153,7 +153,7 @@ h1 em{font-style:normal;color:#c5a23e}
     <span class="nav-label">Monitoramento</span>
     <button class="nav-pill active" id="overview-nav-button" type="button"><span class="nav-icon">▦</span>Visão geral <span class="nav-count" id="nav-total">0</span></button>
     <button class="nav-pill" id="sla-nav-button" type="button"><span class="nav-icon">◷</span>SLA e Backlog <span class="nav-count">4 grupos</span></button>
-    <button class="nav-pill" id="satisfaction-nav-button" type="button"><span class="nav-icon">☺</span>Pesquisa de Satisfação <span class="nav-count" id="nav-satisfaction">89</span></button>
+    <button class="nav-pill" id="satisfaction-nav-button" type="button"><span class="nav-icon">☺</span>Pesquisa de Satisfação <span class="nav-count" id="nav-satisfaction">910</span></button>
   </div>
   <div class="month-row">
     <span class="nav-label">Filtrar por mês:</span>
@@ -228,7 +228,7 @@ h1 em{font-style:normal;color:#c5a23e}
   <div class="source-note"><strong>Fonte:</strong> GLPI 2026, com coleta consolidada até novembro. A estrutura apresenta quatro Grupos Técnicos e suas Áreas Técnicas, incluindo Tablet, Smartphone e Cartão SIM em Dispositivos Móveis.</div>
 </div>
 <section class="dashboard-view" id="satisfaction-view" hidden>
-  <div class="sla-page-title"><h2>Pesquisa de Satisfação</h2><p id="satisfaction-period-label">Avaliações do atendimento · Jan–Out 2026</p></div>
+  <div class="sla-page-title"><h2>Pesquisa de Satisfação</h2><p id="satisfaction-period-label">Avaliações do atendimento · Janeiro a 2 de dezembro de 2026</p></div>
   <section class="summary"><div class="section-title">Resumo da pesquisa — 2026</div><div class="summary-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
     <div class="summary-box"><strong id="satisfaction-total">0</strong><span>Respostas recebidas</span></div>
     <div class="summary-box"><strong id="satisfaction-rate">—</strong><span>Avaliações Excelente + Bom</span></div>
@@ -242,7 +242,7 @@ h1 em{font-style:normal;color:#c5a23e}
     <article class="chart-card"><div class="chart-title">Tipos de suporte avaliados</div><div class="chart-sub">Distribuição das respostas por assunto</div><div class="chart-wrap satisfaction-chart"><canvas id="satisfaction-support-chart"></canvas></div></article>
     <article class="chart-card"><div class="chart-title">O que mais agradou</div><div class="chart-sub">Principais aspectos destacados pelos usuários</div><div class="chart-wrap satisfaction-chart"><canvas id="satisfaction-liked-chart"></canvas></div></article>
   </div></section>
-  <div class="source-note"><strong>Fonte:</strong> Pesquisa de Satisfação — Avaliação do Atendimento de Suporte a Sistemas, respostas de janeiro a outubro de 2026. <a href="documenta%C3%A7%C3%B5es/Outros%20Indicadores/GTIC/Pesquisa_de_Satisfacao_2026.xlsx" download>Baixar planilha da pesquisa</a>.</div>
+  <div class="source-note"><strong>Fonte:</strong> Pesquisa de Satisfação — Avaliação do Atendimento de Suporte a Sistemas, respostas de janeiro a 2 de dezembro de 2026. <a href="documenta%C3%A7%C3%B5es/Outros%20Indicadores/GTIC/Pesquisa_de_Satisfacao_2026.xlsx" download>Baixar planilha da pesquisa</a>.</div>
 </section>
 <section class="dashboard-view" id="sla-view" hidden>
   <div class="sla-page-title"><h2>SLA e Backlog</h2><p id="sla-period-label">Análise de cumprimento dos prazos e evolução do backlog · Jan–Nov 2026</p></div>
@@ -345,6 +345,8 @@ const STATUS_GROUP_DATA = {"todos":{"INFRAESTRUTURA":[7790,83,1353,996,216],"SIS
 const SERVICE_DATA = {"todos":[["IMPRESSORAS",3798],["COMPUTADORES",3492],["SISTEMAS DE GESTÃO",2530],["CONECTIVIDADE",2375],["MONITORES",821]],"jan":[["IMPRESSORAS",289],["COMPUTADORES",229],["SISTEMAS DE GESTÃO",142],["CONECTIVIDADE",86],["SISTEMAS DA SAÚDE DIGITAL",74]],"fev":[["IMPRESSORAS",281],["COMPUTADORES",222],["CONECTIVIDADE",210],["SISTEMAS DE GESTÃO",152],["MONITORES",55]],"mar":[["IMPRESSORAS",443],["COMPUTADORES",295],["SISTEMAS DE GESTÃO",224],["CONECTIVIDADE",156],["SISTEMAS DA SAÚDE DIGITAL",44]],"abr":[["SISTEMAS DE GESTÃO",405],["IMPRESSORAS",370],["COMPUTADORES",250],["CONECTIVIDADE",145],["SISTEMAS DA SAÚDE DIGITAL",105]],"mai":[["SISTEMAS DE GESTÃO",408],["COMPUTADORES",378],["IMPRESSORAS",359],["CONECTIVIDADE",162],["SISTEMAS DA SAÚDE DIGITAL",108]],"jun":[["SISTEMAS DE GESTÃO",387],["COMPUTADORES",328],["IMPRESSORAS",313],["CONECTIVIDADE",211],["MONITORES",157]],"jul":[["IMPRESSORAS",396],["COMPUTADORES",322],["CONECTIVIDADE",248],["GESTÃO DE ACESSO",183],["SISTEMAS DE GESTÃO",160]],"ago":[["COMPUTADORES",479],["IMPRESSORAS",313],["CONECTIVIDADE",310],["SISTEMAS DE GESTÃO",206],["DISPOSITIVOS",85]],"set":[["IMPRESSORAS",355],["COMPUTADORES",335],["CONECTIVIDADE",251],["SISTEMAS DE GESTÃO",104],["MONITORES",96]],"out":[["CONECTIVIDADE",304],["IMPRESSORAS",302],["SISTEMAS DE GESTÃO",157],["COMPUTADORES",145],["SOFTWARES",58]],"nov":[["COMPUTADORES",509],["IMPRESSORAS",377],["CONECTIVIDADE",292],["SISTEMAS DE GESTÃO",185],["MONITORES",111]]};
 const MONTH_KEYS = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov'];
 const MONTH_NAMES = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov'];
+const SATISFACTION_MONTH_KEYS = [...MONTH_KEYS,'dez'];
+const SATISFACTION_MONTH_NAMES = [...MONTH_NAMES,'Dez'];
 const MONTH_NUMBER = {jan:1,fev:2,mar:3,abr:4,mai:5,jun:6,jul:7,ago:8,set:9,out:10,nov:11};
 let SLA_TICKETS = [];
 let activeSlaPeriod = 'todos';
@@ -441,11 +443,11 @@ const servicesChart = new Chart(document.getElementById('services-chart'), {type
 function replaceSatisfactionChart(id,config){if(satisfactionCharts[id])satisfactionCharts[id].destroy();satisfactionCharts[id]=new Chart(document.getElementById(id),config);}
 function renderSatisfaction(period='todos'){
   const data=SATISFACTION_DATA[period];if(!data)return;
-  const label=PERIOD_LABELS[period];document.getElementById('satisfaction-period-label').textContent='Avaliações do atendimento · '+label;
+  const label=period==='todos'?'Janeiro a 2 de dezembro de 2026':PERIOD_LABELS[period];document.getElementById('satisfaction-period-label').textContent='Avaliações do atendimento · '+label;
   document.getElementById('satisfaction-total').textContent=fmt(data.total);document.getElementById('satisfaction-rate').textContent=data.satisfaction==null?'—':pct(data.satisfaction);document.getElementById('satisfaction-resolved').textContent=data.resolvedPct==null?'—':pct(data.resolvedPct);document.getElementById('satisfaction-clarity').textContent=data.clarityPct==null?'—':pct(data.clarityPct);document.getElementById('nav-satisfaction').textContent=fmt(data.total);
   document.getElementById('satisfaction-note').innerHTML=data.total?`<strong>Pesquisa de Satisfação:</strong> ${fmt(data.rated)} das ${fmt(data.total)} respostas apresentaram avaliação do atendimento; ${pct(data.satisfaction)} classificaram como Excelente + Bom.`:`<strong>Pesquisa de Satisfação:</strong> ainda não há respostas disponíveis para ${label}.`;
-  const monthly=MONTH_KEYS.map(key=>SATISFACTION_DATA[key]||{total:0,satisfaction:null});
-  replaceSatisfactionChart('satisfaction-trend-chart',{type:'bar',data:{labels:MONTH_NAMES,datasets:[{label:'Respostas',data:monthly.map(x=>x.total),backgroundColor:MONTH_KEYS.map(key=>key===period?'#0f5fb8':'#8bb9e4'),borderRadius:5,yAxisID:'y'},{label:'Satisfação',data:monthly.map(x=>x.satisfaction),type:'line',borderColor:'#17824f',backgroundColor:'#17824f',pointRadius:4,tension:.25,yAxisID:'y1'}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'bottom',labels:{usePointStyle:true,boxWidth:8}}},scales:{x:{grid:{display:false}},y:{beginAtZero:true,title:{display:true,text:'Respostas'},grid:{color:chartGrid}},y1:{min:0,max:100,position:'right',title:{display:true,text:'Satisfação (%)'},grid:{display:false},ticks:{callback:v=>v+'%'}}}}});
+  const monthly=SATISFACTION_MONTH_KEYS.map(key=>SATISFACTION_DATA[key]||{total:0,satisfaction:null});
+  replaceSatisfactionChart('satisfaction-trend-chart',{type:'bar',data:{labels:SATISFACTION_MONTH_NAMES,datasets:[{label:'Respostas',data:monthly.map(x=>x.total),backgroundColor:SATISFACTION_MONTH_KEYS.map(key=>key===period?'#0f5fb8':'#8bb9e4'),borderRadius:5,yAxisID:'y'},{label:'Satisfação',data:monthly.map(x=>x.satisfaction),type:'line',borderColor:'#17824f',backgroundColor:'#17824f',pointRadius:4,tension:.25,yAxisID:'y1'}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'bottom',labels:{usePointStyle:true,boxWidth:8}}},scales:{x:{grid:{display:false}},y:{beginAtZero:true,title:{display:true,text:'Respostas'},grid:{color:chartGrid}},y1:{min:0,max:100,position:'right',title:{display:true,text:'Satisfação (%)'},grid:{display:false},ticks:{callback:v=>v+'%'}}}}});
   const ratingLabels=['Excelente','Bom','Razoável','Ruim'],ratingValues=ratingLabels.map(x=>data.ratings[x]||0);
   replaceSatisfactionChart('satisfaction-rating-chart',{type:'doughnut',data:{labels:ratingLabels,datasets:[{data:ratingValues,backgroundColor:['#17824f','#4f9bd6','#e6a23c','#c9303e'],borderColor:'#fff',borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,cutout:'58%',layout:{padding:{top:26,bottom:20,left:22,right:22}},plugins:{legend:{position:'right',labels:{usePointStyle:true,boxWidth:8}},tooltip:{callbacks:{label:ctx=>ctx.label+': '+fmt(ctx.raw)}}}}});
   const resolutionLabels=['Totalmente resolvida','Parcialmente resolvida','Em andamento','Não resolvida'],resolutionValues=resolutionLabels.map(x=>data.resolutions[x]||0);
@@ -571,7 +573,7 @@ window.addEventListener('message',event=>{
   }
 });
 document.getElementById('sla-dashboard-frame').addEventListener('load',()=>{const active=document.querySelector('.month-pill.active');document.getElementById('sla-dashboard-frame').contentWindow.postMessage({type:'dashboard-month',month:MONTH_NUMBER[active?.dataset.month]||0},location.origin);});
-fetch('documenta%C3%A7%C3%B5es/Outros%20Indicadores/GTIC/satisfaction_2026.json?v=20261102'+(refreshToken?'&refresh='+encodeURIComponent(refreshToken):'')).then(response=>response.json()).then(data=>{SATISFACTION_DATA=data;const active=document.querySelector('.month-pill.active');renderSatisfaction(active?.dataset.month||'todos');}).catch(()=>{document.getElementById('satisfaction-note').innerHTML='<strong>Pesquisa de Satisfação:</strong> não foi possível carregar os dados da planilha.';});
+fetch('documenta%C3%A7%C3%B5es/Outros%20Indicadores/GTIC/satisfaction_2026.json?v=20261202'+(refreshToken?'&refresh='+encodeURIComponent(refreshToken):'')).then(response=>response.json()).then(data=>{SATISFACTION_DATA=data;const active=document.querySelector('.month-pill.active');renderSatisfaction(active?.dataset.month||'todos');}).catch(()=>{document.getElementById('satisfaction-note').innerHTML='<strong>Pesquisa de Satisfação:</strong> não foi possível carregar os dados da planilha.';});
 const initialPeriod=restoredState?.month&&PERIOD_LABELS[restoredState.month]?restoredState.month:'todos';
 document.querySelectorAll('.month-pill[data-month]').forEach(item=>item.classList.toggle('active',item.dataset.month===initialPeriod));
 renderDashboard(initialPeriod);
