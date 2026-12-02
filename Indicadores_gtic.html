@@ -249,7 +249,7 @@ h1 em{font-style:normal;color:#c5a23e}
   <div class="sla-layout">
     <div class="sla-analysis-band"><div class="sla-analysis-title">Desempenho por Grupo Técnico</div><div class="sla-analysis-grid" id="sla-group-analysis"></div></div>
     <div class="sla-section-heading"><h2>DISTRIBUIÇÃO DOS CHAMADOS</h2><p>Distribuição dos chamados conforme o prazo de solução definido no SLA, separando os chamados em aberto e encerrados, dentro e fora do prazo.</p></div>
-    <iframe class="sla-embedded" id="sla-dashboard-frame" title="Dashboard de SLA dos quatro Grupos Técnicos" src="documenta%C3%A7%C3%B5es/Outros%20Indicadores/GTIC/dashboard_glpi.html?embed=1&amp;v=20261202-backlog-corrigido"></iframe>
+    <iframe class="sla-embedded" id="sla-dashboard-frame" title="Dashboard de SLA dos quatro Grupos Técnicos" src="documenta%C3%A7%C3%B5es/Outros%20Indicadores/GTIC/dashboard_glpi.html?embed=1&amp;v=20261202-detalhamento-graficos"></iframe>
     <div class="sla-analysis-band"><div class="sla-analysis-title">Desempenho por Distrito Sanitário</div><div class="sla-analysis-grid" id="sla-district-analysis"></div></div>
     <article class="sla-panel"><div class="sla-panel-title">SLA por Distrito Sanitário</div><div class="sla-panel-sub">Percentual dentro do prazo nos oito distritos</div><div class="sla-bars" id="sla-district-bars"></div></article>
     <article class="sla-panel"><div class="sla-panel-title">SLA por Executiva</div><div class="sla-panel-sub">% dentro do SLA · meta 85%</div><div class="sla-bars" id="sla-executive-bars"></div></article>
@@ -564,6 +564,11 @@ document.getElementById('refresh-dashboard').addEventListener('click',event=>{
 window.addEventListener('message',event=>{
   if(event.origin!==location.origin)return;
   if(event.data?.type==='dashboard-height'){const frame=document.getElementById('sla-dashboard-frame');if(frame)frame.style.height=Math.max(900,Number(event.data.height)||0)+'px';return;}
+  if(event.data?.type==='dashboard-scroll-detail'){
+    const frame=document.getElementById('sla-dashboard-frame');
+    if(frame){const top=window.scrollY+frame.getBoundingClientRect().top+Math.max(0,Number(event.data.offset)||0)-18;window.scrollTo({top,behavior:'smooth'});}
+    return;
+  }
 });
 document.getElementById('sla-dashboard-frame').addEventListener('load',()=>{const active=document.querySelector('.month-pill.active');document.getElementById('sla-dashboard-frame').contentWindow.postMessage({type:'dashboard-month',month:MONTH_NUMBER[active?.dataset.month]||0},location.origin);});
 fetch('documenta%C3%A7%C3%B5es/Outros%20Indicadores/GTIC/satisfaction_2026.json?v=20261102'+(refreshToken?'&refresh='+encodeURIComponent(refreshToken):'')).then(response=>response.json()).then(data=>{SATISFACTION_DATA=data;const active=document.querySelector('.month-pill.active');renderSatisfaction(active?.dataset.month||'todos');}).catch(()=>{document.getElementById('satisfaction-note').innerHTML='<strong>Pesquisa de Satisfação:</strong> não foi possível carregar os dados da planilha.';});

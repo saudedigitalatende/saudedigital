@@ -507,7 +507,7 @@
     </div>
   </div>
 
-  <div class="panel">
+  <div class="panel" id="indDetailPanel">
     <h3>Chamados detalhados <span id="indTituloDetalhe" style="font-weight:400;color:var(--text-muted);"></span></h3>
     <p class="section-sub" style="margin-bottom:12px;">A contagem aqui deve sempre bater com o número mostrado no gráfico/card selecionado.</p>
     <div class="table-scroll">
@@ -1124,6 +1124,7 @@ function renderDetailTable(list, label) {
   document.getElementById('indTituloDetalhe').textContent = label ? '— ' + label + ' (' + list.length + ' chamados)' : '';
   const tbody = document.querySelector('#indTableDetalhe tbody');
   tbody.innerHTML = '';
+  requestAnimationFrame(focusDetailPanel);
   if (!list.length) { tbody.innerHTML = '<tr><td colspan="12" class="empty-state">Nenhum chamado para essa seleção.</td></tr>'; return; }
   list.slice(0, 500).forEach(c => {
     const tr = document.createElement('tr');
@@ -1149,10 +1150,21 @@ function renderDetailTable(list, label) {
   }
 }
 
+function focusDetailPanel() {
+  const panel = document.getElementById('indDetailPanel');
+  if (!panel) return;
+  if (EMBED_MODE) {
+    parent.postMessage({type:'dashboard-scroll-detail',offset:panel.offsetTop}, location.origin);
+  } else {
+    panel.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+}
+
 function renderAggregatedDetailNotice(label, count) {
   document.getElementById('indTituloDetalhe').textContent = '— ' + label + ' (' + count.toLocaleString('pt-BR') + ' chamados)';
   document.querySelector('#indTableDetalhe tbody').innerHTML =
     '<tr><td colspan="12" class="empty-state">Os indicadores de novembro são exibidos de forma agregada. O detalhamento individual não foi publicado.</td></tr>';
+  requestAnimationFrame(focusDetailPanel);
 }
 
 function renderSlaChart(canvasId, list, grupo, aggregateValues = null) {
