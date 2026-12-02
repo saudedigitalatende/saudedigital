@@ -931,6 +931,20 @@ if (window.Chart) {
 }
 const RAW_DATA_IND = await fetch('./kpi_governanca_2026.json?v=20261102-1').then(r => r.json());
 
+// Novembro/2026 é disponibilizado apenas de forma agregada para preservar os dados individuais dos chamados.
+const AGGREGATED_SLA_MONTHS = {
+  '2026-11': {
+    total: 1605,
+    values: [267, 90, 1027, 221],
+    groups: {
+      INFRAESTRUTURA: [192, 82, 724, 178],
+      SISTEMAS: [17, 3, 161, 20],
+      GOVERNANCA: [48, 1, 140, 23],
+      MOVEIS: [10, 4, 2, 0]
+    }
+  }
+};
+
 const MESES = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 const MESES_LONG = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const hoje = new Date();
@@ -1118,7 +1132,13 @@ function renderDetailTable(list, label) {
   }
 }
 
-function renderSlaChart(canvasId, list, grupo) {
+function renderAggregatedDetailNotice(label, count) {
+  document.getElementById('indTituloDetalhe').textContent = '— ' + label + ' (' + count.toLocaleString('pt-BR') + ' chamados)';
+  document.querySelector('#indTableDetalhe tbody').innerHTML =
+    '<tr><td colspan="12" class="empty-state">Os indicadores de novembro são exibidos de forma agregada. O detalhamento individual não foi publicado.</td></tr>';
+}
+
+function renderSlaChart(canvasId, list, grupo, aggregateValues = null) {
   const g = list.filter(c => c.grupo === grupo);
   const cats = {
     aberto_dentro: g.filter(c => c.slaClass === 'aberto_dentro'),
@@ -1126,15 +1146,15 @@ function renderSlaChart(canvasId, list, grupo) {
     encerrado_dentro: g.filter(c => c.slaClass === 'encerrado_dentro'),
     encerrado_vencido: g.filter(c => c.slaClass === 'encerrado_vencido')
   };
-  const totalClassificavel = cats.aberto_dentro.length + cats.aberto_vencido.length + cats.encerrado_dentro.length + cats.encerrado_vencido.length;
   const labels = ['Em aberto dentro do SLA', 'Em aberto com SLA vencido', 'Encerrado dentro do SLA', 'Encerrado com SLA vencido'];
   const keys = ['aberto_dentro','aberto_vencido','encerrado_dentro','encerrado_vencido'];
   const colors = ['#378ADD', '#f2994a', '#1baf7a', '#a32d2d'];
-  const values = keys.map(k => cats[k].length);
+  const values = aggregateValues ? aggregateValues.slice() : keys.map(k => cats[k].length);
+  const totalClassificavel = values.reduce((sum, value) => sum + value, 0);
   const percents = values.map(v => totalClassificavel ? (v/totalClassificavel*100) : 0);
 
-  const dentroTotal = cats.aberto_dentro.length + cats.encerrado_dentro.length;
-  const foraTotal = cats.aberto_vencido.length + cats.encerrado_vencido.length;
+  const dentroTotal = values[0] + values[2];
+  const foraTotal = values[1] + values[3];
   const equipeLabel = equipeLabelFor(grupo);
   const resumoId = {INFRAESTRUTURA:'indSlaResumoInfra',SOLUCOES_DIGITAIS:'indSlaResumoSistemas',SISTEMAS:'indSlaResumoSistemas',GOVERNANCA:'indSlaResumoGovernanca',MOVEIS:'indSlaResumoMoveis',NOC:'indSlaResumoNoc'}[grupo];
   const resumoEl = document.getElementById(resumoId);
@@ -1160,7 +1180,8 @@ function renderSlaChart(canvasId, list, grupo) {
         if (!elements.length) return;
         const idx = elements[0].index;
         const key = keys[idx];
-        renderDetailTable(cats[key], grupo + ' — ' + labels[idx]);
+        if (aggregateValues) renderAggregatedDetailNotice(grupo + ' — ' + labels[idx], values[idx]);
+        else renderDetailTable(cats[key], grupo + ' — ' + labels[idx]);
       },
       plugins: {
         legend: { display: false },
@@ -1349,17 +1370,23 @@ function render() {
   const filtered = applyFilters();
   const classificaveis = filtered.filter(c => c.slaClass !== null);
   const indeterminados = filtered.filter(c => c.slaClass === null);
+  const aggregateKey = fAno.value && fMes.value && !fDe.value && !fAte.value && !fGrupo.value && !fStatus.value
+    ? fAno.value + '-' + String(fMes.value).padStart(2, '0')
+    : '';
+  const aggregate = AGGREGATED_SLA_MONTHS[aggregateKey] || null;
+  const displayedTotal = aggregate ? aggregate.total : filtered.length;
+  const displayedClassified = aggregate ? aggregate.values.reduce((sum, value) => sum + value, 0) : classificaveis.length;
 
   // Total de chamados = TOTAL REAL da base filtrada (inclui os sem classificação).
-  document.getElementById('indCardTotal').textContent = filtered.length.toLocaleString('pt-BR');
-  document.getElementById('indCardTotalClassificado').textContent = 'Total classificado: ' + classificaveis.length.toLocaleString('pt-BR');
+  document.getElementById('indCardTotal').textContent = displayedTotal.toLocaleString('pt-BR');
+  document.getElementById('indCardTotalClassificado').textContent = 'Total classificado: ' + displayedClassified.toLocaleString('pt-BR');
 
   // Quatro categorias mutuamente exclusivas (cada chamado tem exatamente um slaClass, ou null).
   const abertoDentro = classificaveis.filter(c => c.slaClass === 'aberto_dentro');
   const abertoVencido = classificaveis.filter(c => c.slaClass === 'aberto_vencido');
   const encerradoDentro = classificaveis.filter(c => c.slaClass === 'encerrado_dentro');
   const encerradoVencido = classificaveis.filter(c => c.slaClass === 'encerrado_vencido');
-  const totalC = classificaveis.length;
+  const totalC = displayedClassified;
 
   const cardsData = [
     ['indCardValAbertoDentro', 'indCardPctAbertoDentro', 'indCardAbertoDentro', abertoDentro, 'Em aberto dentro do SLA'],
@@ -1367,30 +1394,32 @@ function render() {
     ['indCardValEncerradoDentro', 'indCardPctEncerradoDentro', 'indCardEncerradoDentro', encerradoDentro, 'Encerrados dentro do SLA'],
     ['indCardValEncerradoVencido', 'indCardPctEncerradoVencido', 'indCardEncerradoVencido', encerradoVencido, 'Encerrados com SLA vencido']
   ];
-  cardsData.forEach(([valId, pctId, cardId, list, label]) => {
-    document.getElementById(valId).textContent = list.length.toLocaleString('pt-BR');
-    document.getElementById(pctId).textContent = totalC ? (list.length/totalC*100).toFixed(1) + '% do total classificado' : '';
-    document.getElementById(cardId).onclick = () => renderDetailTable(list, label);
+  cardsData.forEach(([valId, pctId, cardId, list, label], index) => {
+    const count = aggregate ? aggregate.values[index] : list.length;
+    document.getElementById(valId).textContent = count.toLocaleString('pt-BR');
+    document.getElementById(pctId).textContent = totalC ? (count/totalC*100).toFixed(1) + '% do total classificado' : '';
+    document.getElementById(cardId).onclick = () => aggregate ? renderAggregatedDetailNotice(label, count) : renderDetailTable(list, label);
   });
   if (document.body.classList.contains('embed-mode')) {
-    parent.postMessage({type:'sla-summary',values:{total:totalC,openOk:abertoDentro.length,openLate:abertoVencido.length,closedOk:encerradoDentro.length,closedLate:encerradoVencido.length}}, location.origin);
+    parent.postMessage({type:'sla-summary',values:{total:totalC,openOk:aggregate ? aggregate.values[0] : abertoDentro.length,openLate:aggregate ? aggregate.values[1] : abertoVencido.length,closedOk:aggregate ? aggregate.values[2] : encerradoDentro.length,closedLate:aggregate ? aggregate.values[3] : encerradoVencido.length}}, location.origin);
   }
 
   // Validação automática de consistência (nunca deve disparar, mas fica auditável se algo mudar no futuro).
-  const somaCategorias = indeterminados.length + abertoDentro.length + abertoVencido.length + encerradoDentro.length + encerradoVencido.length;
+  const somaCategorias = aggregate ? totalC : indeterminados.length + abertoDentro.length + abertoVencido.length + encerradoDentro.length + encerradoVencido.length;
+  const expectedTotal = aggregate ? aggregate.total : filtered.length;
   const inconsistBox = document.getElementById('indSlaInconsistencia');
-  if (somaCategorias !== filtered.length) {
+  if (somaCategorias !== expectedTotal) {
     inconsistBox.style.display = '';
     document.getElementById('indSlaInconsistenciaTexto').textContent =
-      'A soma das categorias (' + somaCategorias.toLocaleString('pt-BR') + ') não bate com o total de chamados (' + filtered.length.toLocaleString('pt-BR') + '). Verifique a regra de classificação antes de confiar nos números abaixo.';
+      'A soma das categorias (' + somaCategorias.toLocaleString('pt-BR') + ') não bate com o total de chamados (' + expectedTotal.toLocaleString('pt-BR') + '). Verifique a regra de classificação antes de confiar nos números abaixo.';
   } else {
     inconsistBox.style.display = 'none';
   }
 
-  renderSlaChart('indChartSlaInfra', classificaveis, 'INFRAESTRUTURA');
-  renderSlaChart('indChartSlaSistemas', classificaveis, 'SISTEMAS');
-  renderSlaChart('indChartSlaGovernanca', classificaveis, 'GOVERNANCA');
-  renderSlaChart('indChartSlaMoveis', classificaveis, 'MOVEIS');
+  renderSlaChart('indChartSlaInfra', classificaveis, 'INFRAESTRUTURA', aggregate?.groups.INFRAESTRUTURA || null);
+  renderSlaChart('indChartSlaSistemas', classificaveis, 'SISTEMAS', aggregate?.groups.SISTEMAS || null);
+  renderSlaChart('indChartSlaGovernanca', classificaveis, 'GOVERNANCA', aggregate?.groups.GOVERNANCA || null);
+  renderSlaChart('indChartSlaMoveis', classificaveis, 'MOVEIS', aggregate?.groups.MOVEIS || null);
   renderBacklogChart('indChartBacklogInfra', filtered, 'INFRAESTRUTURA');
   renderBacklogChart('indChartBacklogSistemas', filtered, 'SISTEMAS');
   renderBacklogChart('indChartBacklogGovernanca', filtered, 'GOVERNANCA');
