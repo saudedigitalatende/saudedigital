@@ -945,6 +945,18 @@ const AGGREGATED_SLA_MONTHS = {
   }
 };
 
+// Evolução mensal de novembro/2026, calculada a partir da exportação mensal sem expor chamados individuais.
+const AGGREGATED_BACKLOG_MONTHS = {
+  '2026-11': {
+    groups: {
+      INFRAESTRUTURA: { opened: 1176, closed: 895, backlog: 281, accumulatedYear: 2579, accumulatedGeneral: 2579 },
+      SISTEMAS: { opened: 201, closed: 181, backlog: 20, accumulatedYear: 415, accumulatedGeneral: 415 },
+      GOVERNANCA: { opened: 212, closed: 163, backlog: 49, accumulatedYear: 312, accumulatedGeneral: 312 },
+      MOVEIS: { opened: 16, closed: 2, backlog: 14, accumulatedYear: 165, accumulatedGeneral: 165 }
+    }
+  }
+};
+
 const MESES = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 const MESES_LONG = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const hoje = new Date();
@@ -1281,6 +1293,19 @@ function renderBacklogChart(canvasId, list, grupo) {
   const abertosExt = abertos.slice(), encerradosExt = encerradosMes.slice(), backlogExt = backlog.slice();
   const backlogAcumuladoExt = backlogAcumulado.slice();
   const backlogAcumuladoAnoExt = backlogAcumuladoAno.slice();
+  const novemberAggregate = anoRef === '2026' && (!fMes.value || fMes.value === '11') && !fDe.value && !fAte.value && !fGrupo.value && !fStatus.value
+    ? AGGREGATED_BACKLOG_MONTHS['2026-11'].groups[grupo]
+    : null;
+  if (novemberAggregate) {
+    const novemberIndex = 10;
+    abertosExt[novemberIndex] = novemberAggregate.opened;
+    encerradosExt[novemberIndex] = novemberAggregate.closed;
+    backlogExt[novemberIndex] = novemberAggregate.backlog;
+    backlogAcumuladoAnoExt[novemberIndex] = novemberAggregate.accumulatedYear;
+    backlogAcumuladoExt[novemberIndex] = novemberAggregate.accumulatedGeneral;
+    if (lastRealMonth < novemberIndex) lastRealMonth = novemberIndex;
+    if (!fMes.value && !fAte.value) referenceMonth = novemberIndex;
+  }
 
   // ---- Resumo inferior: backlog acumulado no mês de referência (dinâmico) ----
   const equipeLabel = equipeLabelFor(grupo);
@@ -1289,7 +1314,7 @@ function renderBacklogChart(canvasId, list, grupo) {
   function atualizarResumo(monthIdx) {
     if (!resumoEl) return;
     const yearLabel = anoRef;
-    const valor = backlogAcumulado[monthIdx];
+    const valor = backlogAcumuladoExt[monthIdx];
     resumoEl.innerHTML =
       '<div class="bs-label">Backlog acumulado geral em ' + MESES_LONG[monthIdx % 12] + (yearLabel ? '/' + yearLabel : '') + '</div>' +
       '<div class="bs-value">' + (valor !== null && valor !== undefined ? valor.toLocaleString('pt-BR') : '—') + '</div>';
@@ -1317,6 +1342,11 @@ function renderBacklogChart(canvasId, list, grupo) {
         atualizarResumo(m);
         const keys = ['encerrados','abertos','backlog','backlogAcumuladoAno','backlogAcumulado'];
         const labels = ['Encerrados no mês','Abertos no mês','Backlog do mês','Backlog acumulado do ano','Backlog acumulado geral'];
+        if (novemberAggregate && m === 10) {
+          const aggregateValues = [novemberAggregate.closed, novemberAggregate.opened, novemberAggregate.backlog, novemberAggregate.accumulatedYear, novemberAggregate.accumulatedGeneral];
+          renderAggregatedDetailNotice(equipeLabel + ' — Novembro — ' + labels[el.datasetIndex], aggregateValues[el.datasetIndex]);
+          return;
+        }
         const lists = [perMonthLists.encerrados, perMonthLists.abertos, perMonthLists.backlog, perMonthListsAcumuladoAno, perMonthListsAcumulado];
         let detailList = lists[el.datasetIndex][m];
         // No detalhamento, mesmo os indicadores acumulados devem respeitar o mês/ano clicado.
