@@ -153,7 +153,7 @@ h1 em{font-style:normal;color:#c5a23e}
     <span class="nav-label">Monitoramento</span>
     <button class="nav-pill active" id="overview-nav-button" type="button"><span class="nav-icon">▦</span>Visão geral <span class="nav-count" id="nav-total">0</span></button>
     <button class="nav-pill" id="sla-nav-button" type="button"><span class="nav-icon">◷</span>SLA e Backlog <span class="nav-count">4 grupos</span></button>
-    <button class="nav-pill" id="satisfaction-nav-button" type="button"><span class="nav-icon">☺</span>Pesquisa de Satisfação <span class="nav-count" id="nav-satisfaction">896</span></button>
+    <button class="nav-pill" id="satisfaction-nav-button" type="button"><span class="nav-icon">☺</span>Pesquisa de Satisfação <span class="nav-count" id="nav-satisfaction">528</span></button>
   </div>
   <div class="month-row">
     <span class="nav-label">Filtrar por mês:</span>
@@ -242,7 +242,7 @@ h1 em{font-style:normal;color:#c5a23e}
     <article class="chart-card"><div class="chart-title">Tipos de suporte avaliados</div><div class="chart-sub">Distribuição das respostas por assunto</div><div class="chart-wrap satisfaction-chart"><canvas id="satisfaction-support-chart"></canvas></div></article>
     <article class="chart-card"><div class="chart-title">O que mais agradou</div><div class="chart-sub">Principais aspectos destacados pelos usuários</div><div class="chart-wrap satisfaction-chart"><canvas id="satisfaction-liked-chart"></canvas></div></article>
   </div></section>
-  <div class="source-note"><strong>Fonte:</strong> Pesquisa de Satisfação — Avaliação do Atendimento de Suporte a Sistemas, respostas de janeiro a novembro de 2026. <a href="documenta%C3%A7%C3%B5es/Outros%20Indicadores/GTIC/Pesquisa_de_Satisfacao_2026.xlsx" download>Baixar planilha da pesquisa</a>.</div>
+  <div class="source-note"><strong>Fonte:</strong> Pesquisa de Satisfação — Avaliação do Atendimento de Suporte a Sistemas, respostas de janeiro a novembro de 2026. Foram desconsideradas 368 respostas de novembro marcadas em laranja por não pertencerem ao Saúde Digital Atende. <a href="documenta%C3%A7%C3%B5es/Outros%20Indicadores/GTIC/Pesquisa_de_Satisfacao_2026.xlsx" download>Baixar planilha da pesquisa</a>.</div>
 </section>
 <section class="dashboard-view" id="sla-view" hidden>
   <div class="sla-page-title"><h2>SLA e Backlog</h2><p id="sla-period-label">Análise de cumprimento dos prazos e evolução do backlog · Jan–Nov 2026</p></div>
@@ -573,7 +573,7 @@ window.addEventListener('message',event=>{
   }
 });
 document.getElementById('sla-dashboard-frame').addEventListener('load',()=>{const active=document.querySelector('.month-pill.active');document.getElementById('sla-dashboard-frame').contentWindow.postMessage({type:'dashboard-month',month:MONTH_NUMBER[active?.dataset.month]||0},location.origin);});
-fetch('documenta%C3%A7%C3%B5es/Outros%20Indicadores/GTIC/satisfaction_2026.json?v=20261202-sem-dezembro'+(refreshToken?'&refresh='+encodeURIComponent(refreshToken):'')).then(response=>response.json()).then(data=>{SATISFACTION_DATA=data;const active=document.querySelector('.month-pill.active');renderSatisfaction(active?.dataset.month||'todos');}).catch(()=>{document.getElementById('satisfaction-note').innerHTML='<strong>Pesquisa de Satisfação:</strong> não foi possível carregar os dados da planilha.';});
+fetch('documenta%C3%A7%C3%B5es/Outros%20Indicadores/GTIC/satisfaction_2026.json?v=20261203-exclusao-laranja'+(refreshToken?'&refresh='+encodeURIComponent(refreshToken):'')).then(response=>response.json()).then(data=>{SATISFACTION_DATA=data;const active=document.querySelector('.month-pill.active');renderSatisfaction(active?.dataset.month||'todos');}).catch(()=>{document.getElementById('satisfaction-note').innerHTML='<strong>Pesquisa de Satisfação:</strong> não foi possível carregar os dados da planilha.';});
 const initialPeriod=restoredState?.month&&PERIOD_LABELS[restoredState.month]?restoredState.month:'todos';
 document.querySelectorAll('.month-pill[data-month]').forEach(item=>item.classList.toggle('active',item.dataset.month===initialPeriod));
 renderDashboard(initialPeriod);
