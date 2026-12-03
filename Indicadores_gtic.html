@@ -120,6 +120,11 @@ h1 em{font-style:normal;color:#c5a23e}
 .status-name{display:flex;align-items:center;gap:7px}.status-dot{width:9px;height:9px;border-radius:50%;display:inline-block}.status-value{font-size:11px;font-weight:700}
 .services-chart-wrap{height:250px}
 .satisfaction-chart{height:255px}.satisfaction-note{font-size:10px;color:var(--ink3);margin-top:8px}.satisfaction-empty{display:flex;align-items:center;justify-content:center;height:220px;color:var(--ink3);font-size:12px}
+.compliments-section{margin-top:16px;background:#fff;border:1px solid var(--rule);border-radius:16px;padding:20px}
+.compliments-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:16px}.compliments-head h3{font-size:17px;color:var(--ink)}.compliments-head p{font-size:10px;color:var(--ink3);margin-top:4px}
+.compliments-metrics{display:flex;gap:8px;flex-wrap:wrap}.compliments-metric{min-width:112px;background:#f5f8fc;border:1px solid var(--rule);border-radius:9px;padding:8px 11px;text-align:center}.compliments-metric strong{display:block;font-size:18px;color:var(--green)}.compliments-metric span{font-size:9px;color:var(--ink3)}
+.compliments-subtitle{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#315f96;margin:16px 0 9px}.compliments-member-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.compliments-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-height:520px;overflow-y:auto;padding-right:5px}
+.compliment-card{border:1px solid #dce4ed;border-left:4px solid var(--green);border-radius:10px;background:#fbfdfc;padding:12px;min-width:0}.compliment-card.member{background:var(--green-lt);border-color:#b9dfca}.compliment-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}.compliment-target{font-size:11px;font-weight:800;color:#176a45}.compliment-date{font-size:9px;color:var(--ink3);white-space:nowrap}.compliment-text{font-size:10px;line-height:1.55;color:var(--ink2)}.compliment-tickets{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:9px}.compliment-ticket{display:inline-flex;padding:3px 7px;border-radius:999px;background:#eaf3ff;color:#1f65b5;font-size:9px;font-weight:700}.compliment-no-ticket{font-size:9px;color:#8a98aa;font-style:italic}.compliments-empty{grid-column:1/-1;border:1px dashed var(--rule);border-radius:10px;padding:22px;text-align:center;font-size:11px;color:var(--ink3)}
 .dashboard-view[hidden]{display:none!important}
 .sla-page-title{margin-bottom:14px}.sla-page-title h2{font-size:22px;color:var(--ink)}.sla-page-title p{font-size:11px;color:var(--ink3);margin-top:3px}
 .sla-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -141,9 +146,9 @@ h1 em{font-style:normal;color:#c5a23e}
 .sla-embedded{grid-column:1/-1;width:100%;height:1850px;border:0;background:transparent;display:block;overflow:hidden}
 .sla-section-heading{grid-column:1/-1;margin:10px 2px -6px}.sla-section-heading h2{font-size:22px;line-height:1.2;font-weight:700;color:var(--ink);margin:0}.sla-section-heading p{font-size:10px;line-height:1.45;color:var(--ink3);margin-top:4px}
 @media(max-width:1000px){.technical-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quality-section{grid-template-columns:1fr}.district-title{margin-top:4px}}
-@media(max-width:800px){.top,.dashboard-nav,.main{padding-left:18px;padding-right:18px}.top-inner{flex-direction:column}.summary-grid,.governance-grid,.trend-grid{grid-template-columns:1fr 1fr}.executive-layout{grid-template-columns:1fr}}
+@media(max-width:800px){.top,.dashboard-nav,.main{padding-left:18px;padding-right:18px}.top-inner{flex-direction:column}.summary-grid,.governance-grid,.trend-grid{grid-template-columns:1fr 1fr}.executive-layout{grid-template-columns:1fr}.compliments-head{flex-direction:column}.compliments-member-grid{grid-template-columns:1fr}}
 @media(max-width:900px){.sla-analysis-band .sla-analysis-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.summary-grid,.governance-grid,.technical-grid,.trend-grid,.status-groups-grid,.sla-layout,.sla-team-grid,.executive-backlog-items{grid-template-columns:1fr}.global-row{align-items:flex-start;flex-direction:column}.district-grid{grid-template-columns:1fr 1fr}.quality-main{align-items:flex-start}.quality-rate{font-size:31px}.status-group:nth-child(n+2){border-top:1px solid #e7ebf1;padding-top:17px}.status-group-body{grid-template-columns:110px minmax(0,1fr)}.status-donut{width:106px;height:106px}.sla-panel.wide{grid-column:auto}.sla-bar-row{grid-template-columns:minmax(100px,1.2fr) minmax(80px,1fr) 48px}.sla-badge{display:none}.sla-analysis-band .sla-analysis-grid,.sla-analysis-grid.group-summary{grid-template-columns:1fr}.sla-paired-item{padding:0 8px}.sla-paired-detail{font-size:10px}.executive-backlog-head{align-items:flex-start;flex-direction:column}}
+@media(max-width:620px){.summary-grid,.governance-grid,.technical-grid,.trend-grid,.status-groups-grid,.sla-layout,.sla-team-grid,.executive-backlog-items,.compliments-list{grid-template-columns:1fr}.global-row{align-items:flex-start;flex-direction:column}.district-grid{grid-template-columns:1fr 1fr}.quality-main{align-items:flex-start}.quality-rate{font-size:31px}.status-group:nth-child(n+2){border-top:1px solid #e7ebf1;padding-top:17px}.status-group-body{grid-template-columns:110px minmax(0,1fr)}.status-donut{width:106px;height:106px}.sla-panel.wide{grid-column:auto}.sla-bar-row{grid-template-columns:minmax(100px,1.2fr) minmax(80px,1fr) 48px}.sla-badge{display:none}.sla-analysis-band .sla-analysis-grid,.sla-analysis-grid.group-summary{grid-template-columns:1fr}.sla-paired-item{padding:0 8px}.sla-paired-detail{font-size:10px}.executive-backlog-head{align-items:flex-start;flex-direction:column}.compliments-metrics{width:100%}.compliments-metric{flex:1}}
 </style>
 </head>
 <body>
@@ -242,6 +247,11 @@ h1 em{font-style:normal;color:#c5a23e}
     <article class="chart-card"><div class="chart-title">Tipos de suporte avaliados</div><div class="chart-sub">Distribuição das respostas por assunto</div><div class="chart-wrap satisfaction-chart"><canvas id="satisfaction-support-chart"></canvas></div></article>
     <article class="chart-card"><div class="chart-title">O que mais agradou</div><div class="chart-sub">Principais aspectos destacados pelos usuários</div><div class="chart-wrap satisfaction-chart"><canvas id="satisfaction-liked-chart"></canvas></div></article>
   </div></section>
+  <section class="compliments-section" aria-labelledby="compliments-title">
+    <div class="compliments-head"><div><h3 id="compliments-title">Elogios à GTIC e à equipe</h3><p>Comentários positivos registrados na pesquisa, com os números dos chamados informados pelos usuários.</p></div><div class="compliments-metrics"><div class="compliments-metric"><strong id="compliments-total">0</strong><span>Elogios identificados</span></div><div class="compliments-metric"><strong id="compliments-members-total">0</strong><span>Membros citados</span></div><div class="compliments-metric"><strong id="compliments-tickets-total">0</strong><span>Elogios com chamado</span></div></div></div>
+    <div id="compliments-members-wrap" hidden><div class="compliments-subtitle">Destaques nominais</div><div class="compliments-member-grid" id="compliments-members"></div></div>
+    <div class="compliments-subtitle">Elogios à equipe e ao atendimento</div><div class="compliments-list" id="compliments-list"><div class="compliments-empty">Carregando os elogios registrados na pesquisa.</div></div>
+  </section>
   <div class="source-note"><strong>Fonte:</strong> Pesquisa de Satisfação — Avaliação do Atendimento de Suporte a Sistemas, respostas de janeiro a novembro de 2026. Foram desconsideradas 368 respostas de novembro marcadas em laranja por não pertencerem ao Saúde Digital Atende. <a href="documenta%C3%A7%C3%B5es/Outros%20Indicadores/GTIC/Pesquisa_de_Satisfacao_2026.xlsx" download>Baixar planilha da pesquisa</a>.</div>
 </section>
 <section class="dashboard-view" id="sla-view" hidden>
@@ -352,6 +362,7 @@ const MONTH_NUMBER = {jan:1,fev:2,mar:3,abr:4,mai:5,jun:6,jul:7,ago:8,set:9,out:
 let SLA_TICKETS = [];
 let activeSlaPeriod = 'todos';
 let SATISFACTION_DATA = {};
+let SATISFACTION_COMPLIMENTS = [];
 const satisfactionCharts = {};
 const EXECUTIVE_SLA_SUMMARY = {"todos":{"total":15710,"openOk":2514,"openLate":801,"closedOk":9353,"closedLate":3042},"jan":{"total":996,"openOk":121,"openLate":23,"closedOk":666,"closedLate":186},"fev":{"total":1111,"openOk":83,"openLate":14,"closedOk":797,"closedLate":217},"mar":{"total":1326,"openOk":232,"openLate":42,"closedOk":736,"closedLate":316},"abr":{"total":1544,"openOk":336,"openLate":94,"closedOk":797,"closedLate":317},"mai":{"total":1697,"openOk":127,"openLate":107,"closedOk":1076,"closedLate":387},"jun":{"total":1618,"openOk":330,"openLate":131,"closedOk":810,"closedLate":347},"jul":{"total":1625,"openOk":357,"openLate":91,"closedOk":931,"closedLate":246},"ago":{"total":1753,"openOk":200,"openLate":70,"closedOk":1054,"closedLate":429},"set":{"total":1362,"openOk":166,"openLate":40,"closedOk":915,"closedLate":241},"out":{"total":1073,"openOk":295,"openLate":99,"closedOk":544,"closedLate":135},"nov":{"total":1605,"openOk":267,"openLate":90,"closedOk":1027,"closedLate":221}};
 const WEEKDAY_NAMES = ['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
@@ -442,6 +453,21 @@ GROUP_ORDER.forEach((group,index) => { statusCharts[group] = new Chart(document.
 const initialServices = SERVICE_DATA.todos;
 const servicesChart = new Chart(document.getElementById('services-chart'), {type:'bar',data:{labels:initialServices.map(item=>item[0]),datasets:[{label:'Chamados',data:initialServices.map(item=>item[1]),backgroundColor:['#1f65b5','#3f83c9','#66a0d8','#8bb9e4','#b2d1ed'],borderRadius:6,maxBarThickness:28}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>fmt(ctx.raw)+' chamados'}}},scales:{x:{beginAtZero:true,grid:{color:chartGrid},ticks:{color:chartText,font:{size:9},callback:value=>fmt(value)}},y:{grid:{display:false},ticks:{color:chartText,font:{size:9},autoSkip:false}}}}});
 function replaceSatisfactionChart(id,config){if(satisfactionCharts[id])satisfactionCharts[id].destroy();satisfactionCharts[id]=new Chart(document.getElementById(id),config);}
+function renderCompliments(period='todos'){
+  const list=SATISFACTION_COMPLIMENTS.filter(item=>period==='todos'||item.month===period).sort((a,b)=>b.date.localeCompare(a.date));
+  const named=list.filter(item=>item.target!=='GTIC');
+  const general=list.filter(item=>item.target==='GTIC');
+  const withTickets=list.filter(item=>Array.isArray(item.tickets)&&item.tickets.length);
+  document.getElementById('compliments-total').textContent=fmt(list.length);
+  document.getElementById('compliments-members-total').textContent=fmt(new Set(named.map(item=>item.target)).size);
+  document.getElementById('compliments-tickets-total').textContent=fmt(withTickets.length);
+  const ticketHtml=item=>item.tickets?.length?item.tickets.map(ticket=>`<span class="compliment-ticket">Chamado #${escapeHtml(ticket)}</span>`).join(''):'<span class="compliment-no-ticket">Chamado não informado</span>';
+  const cardHtml=(item,member=false)=>`<article class="compliment-card${member?' member':''}"><div class="compliment-card-head"><span class="compliment-target">${member?'★ '+escapeHtml(item.target):'GTIC'}</span><span class="compliment-date">${new Date(item.date+'T12:00:00').toLocaleDateString('pt-BR')}</span></div><blockquote class="compliment-text">“${escapeHtml(item.comment)}”</blockquote><div class="compliment-tickets">${ticketHtml(item)}</div></article>`;
+  const membersWrap=document.getElementById('compliments-members-wrap');
+  membersWrap.hidden=!named.length;
+  document.getElementById('compliments-members').innerHTML=named.map(item=>cardHtml(item,true)).join('');
+  document.getElementById('compliments-list').innerHTML=general.length?general.map(item=>cardHtml(item)).join(''):`<div class="compliments-empty">Não há elogios gerais identificados para ${escapeHtml(period==='todos'?'o período selecionado':PERIOD_LABELS[period])}.</div>`;
+}
 function renderSatisfaction(period='todos'){
   const data=SATISFACTION_DATA[period];if(!data)return;
   const label=period==='todos'?'Janeiro a novembro de 2026':PERIOD_LABELS[period];document.getElementById('satisfaction-period-label').textContent='Avaliações do atendimento · '+label;
@@ -457,6 +483,7 @@ function renderSatisfaction(period='todos'){
   replaceSatisfactionChart('satisfaction-support-chart',{type:'bar',data:{labels:supportEntries.map(x=>x[0]),datasets:[{data:supportEntries.map(x=>x[1]),backgroundColor:'#1f65b5',borderRadius:5}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,grid:{color:chartGrid},ticks:{callback:v=>fmt(v)}},y:{grid:{display:false}}}}});
   const likedEntries=Object.entries(data.liked).filter(([name])=>name!=='Não informado').slice(0,6);
   replaceSatisfactionChart('satisfaction-liked-chart',{type:'bar',data:{labels:likedEntries.map(x=>x[0]),datasets:[{data:likedEntries.map(x=>x[1]),backgroundColor:'#c5a23e',borderRadius:5}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,grid:{color:chartGrid},ticks:{callback:v=>fmt(v)}},y:{grid:{display:false}}}}});
+  renderCompliments(period);
 }
 function renderDashboard(period='todos') {
   const data = DASHBOARD_DATA[period] || DASHBOARD_DATA.todos;
@@ -575,6 +602,7 @@ window.addEventListener('message',event=>{
 });
 document.getElementById('sla-dashboard-frame').addEventListener('load',()=>{const active=document.querySelector('.month-pill.active');document.getElementById('sla-dashboard-frame').contentWindow.postMessage({type:'dashboard-month',month:MONTH_NUMBER[active?.dataset.month]||0},location.origin);});
 fetch('documenta%C3%A7%C3%B5es/Outros%20Indicadores/GTIC/satisfaction_2026.json?v=20261203-exclusao-laranja'+(refreshToken?'&refresh='+encodeURIComponent(refreshToken):'')).then(response=>response.json()).then(data=>{SATISFACTION_DATA=data;const active=document.querySelector('.month-pill.active');renderSatisfaction(active?.dataset.month||'todos');}).catch(()=>{document.getElementById('satisfaction-note').innerHTML='<strong>Pesquisa de Satisfação:</strong> não foi possível carregar os dados da planilha.';});
+fetch('documenta%C3%A7%C3%B5es/Outros%20Indicadores/GTIC/satisfaction_compliments_2026.json?v=20261203-elogios'+(refreshToken?'&refresh='+encodeURIComponent(refreshToken):'')).then(response=>response.json()).then(data=>{SATISFACTION_COMPLIMENTS=Array.isArray(data)?data:[];const active=document.querySelector('.month-pill.active');renderCompliments(active?.dataset.month||'todos');}).catch(()=>{document.getElementById('compliments-list').innerHTML='<div class="compliments-empty">Não foi possível carregar os elogios registrados na pesquisa.</div>';});
 const initialPeriod=restoredState?.month&&PERIOD_LABELS[restoredState.month]?restoredState.month:'todos';
 document.querySelectorAll('.month-pill[data-month]').forEach(item=>item.classList.toggle('active',item.dataset.month===initialPeriod));
 renderDashboard(initialPeriod);
